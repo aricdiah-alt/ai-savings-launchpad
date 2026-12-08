@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- The public landing page and the client-gated `/admin` app use TanStack Start routes; browser Supabase calls use only the public publishable key and are protected by SQL RLS/RPC policies.
+- `db/schema.sql` is the idempotent setup script for the user's external Supabase project; do not move it into platform-managed migration folders.
+- Published landing content lives in `content_json`, while edits are staged in `draft_json` until Publish Changes copies the draft over.
+- Public analytics writes go only through the validated, rate-limited `record_tracking_event` RPC; anonymous roles receive no direct table writes.
+- Meta Pixel is loaded client-side only after configuration and consent allow it; future server-side conversion work must use authenticated server boundaries without exposing tokens.

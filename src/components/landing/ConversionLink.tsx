@@ -1,0 +1,63 @@
+import { ArrowUpRight } from "lucide-react";
+import { siWhatsapp } from "simple-icons";
+
+import { cn } from "@/lib/utils";
+import type { CtaLocation } from "@/lib/tracking";
+import { recordTrackingEvent } from "@/lib/tracking";
+import { trackLead } from "@/lib/meta-pixel";
+import type { RuntimeConfig } from "@/lib/default-content";
+
+export function WhatsAppIcon({ className }: { className?: string }) {
+  return (
+    <svg aria-hidden="true" viewBox="0 0 24 24" className={className} fill="currentColor">
+      <path d={siWhatsapp.path} />
+    </svg>
+  );
+}
+
+type ConversionLinkProps = {
+  url: string;
+  label: string;
+  location: CtaLocation;
+  runtime: RuntimeConfig;
+  variant?: "primary" | "light" | "outline";
+  className?: string;
+  compact?: boolean;
+};
+
+export function ConversionLink({
+  url,
+  label,
+  location,
+  runtime,
+  variant = "primary",
+  className,
+  compact = false,
+}: ConversionLinkProps) {
+  return (
+    <a
+      href={url}
+      target="_blank"
+      rel="noreferrer"
+      data-cta-location={location}
+      onClick={() => {
+        trackLead(runtime, location);
+        void recordTrackingEvent("lead", location);
+      }}
+      className={cn(
+        "group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl px-5 text-center text-[0.77rem] font-extrabold tracking-[0.02em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+        compact ? "sm:min-h-11 sm:px-4" : "sm:min-h-14 sm:px-7 sm:text-sm",
+        variant === "primary" &&
+          "bg-primary text-primary-foreground shadow-(--shadow-button) hover:-translate-y-0.5 hover:bg-primary-dark",
+        variant === "light" &&
+          "bg-background text-foreground shadow-(--shadow-card) hover:-translate-y-0.5 hover:bg-highlight",
+        variant === "outline" && "border border-border bg-card text-foreground hover:bg-secondary",
+        className,
+      )}
+    >
+      <WhatsAppIcon className={cn("size-5 shrink-0", !compact && "sm:size-6")} />
+      <span>{label}</span>
+      <ArrowUpRight className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+    </a>
+  );
+}
