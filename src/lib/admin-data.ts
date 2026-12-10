@@ -1,6 +1,6 @@
 import { format, startOfDay, subDays } from "date-fns";
 
-import { requireSupabase } from "@/integrations/supabase/client";
+import { requireSupabase } from "@/lib/supabase";
 
 export type VisitorRow = {
   visitor_id: string;

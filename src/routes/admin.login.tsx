@@ -3,7 +3,8 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { GraduationCap, LockKeyhole, Mail } from "lucide-react";
 import { toast } from "sonner";
 
-import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/integrations/supabase/client";
+import { isSupabaseConfigured } from "@/lib/supabase";
 import { AdminButton, AdminInput, Field } from "@/components/admin/ui";
 
 export const Route = createFileRoute("/admin/login")({

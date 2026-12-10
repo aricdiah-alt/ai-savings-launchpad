@@ -3,7 +3,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Save, ShieldCheck, UserRound } from "lucide-react";
 import { toast } from "sonner";
 
-import { requireSupabase } from "@/integrations/supabase/client";
+import { requireSupabase } from "@/lib/supabase";
+import { readJsonString } from "@/lib/json-value";
 import {
   AdminButton,
   AdminCard,
@@ -47,12 +48,10 @@ export function AdminSettings() {
     if (!data) return;
     setDisplayName(data.profile?.display_name || "");
     setTitle(
-      data.settings.find((setting) => setting.setting_key === "seo_title")?.setting_value?.value ||
-        "",
+      readJsonString(data.settings.find((setting) => setting.setting_key === "seo_title")?.setting_value ?? null, "value"),
     );
     setDescription(
-      data.settings.find((setting) => setting.setting_key === "seo_description")?.setting_value
-        ?.value || "",
+      readJsonString(data.settings.find((setting) => setting.setting_key === "seo_description")?.setting_value ?? null, "value"),
     );
   }, [data]);
 

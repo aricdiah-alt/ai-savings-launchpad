@@ -3,7 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Eye, Save, Send } from "lucide-react";
 import { toast } from "sonner";
 
-import { requireSupabase } from "@/integrations/supabase/client";
+import { requireSupabase } from "@/lib/supabase";
 import { DEFAULT_CONTENT, normalizeContent, type LandingContent } from "@/lib/default-content";
 import { AdminButton, AdminCard, AdminInput, AdminTextarea, Field, PageHeading, Toggle } from "@/components/admin/ui";
 

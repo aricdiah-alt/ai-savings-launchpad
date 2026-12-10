@@ -33,6 +33,7 @@ use the editor.
 
 - Keep the public index as the only leaf at `/` and the admin page under the pathless authentication layout at `/admin`; a childless authentication layout conflicts with the public index during route generation.
 - The public landing page and the client-gated `/admin` app use TanStack Start routes; browser Supabase calls use only the public publishable key and are protected by SQL RLS/RPC policies.
+- Keep app connection helpers in `src/lib/supabase.ts` and validate JSON settings at read boundaries; generated Supabase files can be replaced on reconnect and expose generic JSON types.
 - `db/schema.sql` is the idempotent setup script for the user's external Supabase project; do not move it into platform-managed migration folders.
 - Published landing content lives in `content_json`, while edits are staged in `draft_json` until Publish Changes copies the draft over.
 - Public analytics writes go only through the validated, rate-limited `record_tracking_event` RPC; anonymous roles receive no direct table writes.

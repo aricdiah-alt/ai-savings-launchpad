@@ -3,7 +3,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { BarChart3, CheckCircle2, CircleOff, Code2, Facebook, Save, ShieldCheck, TestTube2 } from "lucide-react";
 import { toast } from "sonner";
 
-import { requireSupabase } from "@/integrations/supabase/client";
+import { requireSupabase } from "@/lib/supabase";
+import { readJsonString } from "@/lib/json-value";
 import { pixelIdIsValid } from "@/lib/meta-pixel";
 import { AdminButton, AdminCard, AdminInput, Field, PageHeading, Toggle } from "@/components/admin/ui";
 
@@ -24,9 +25,9 @@ export function Integrations() {
 
   useEffect(() => {
     if (!data) return;
-    setPixelId(data.configuration_json?.pixel_id || "");
+    setPixelId(readJsonString(data.configuration_json, "pixel_id"));
     setEnabled(data.is_enabled);
-    setConsentMode(data.configuration_json?.consent_mode === "automatic" ? "automatic" : "required");
+    setConsentMode(readJsonString(data.configuration_json, "consent_mode") === "automatic" ? "automatic" : "required");
   }, [data]);
 
   const save = async () => {
