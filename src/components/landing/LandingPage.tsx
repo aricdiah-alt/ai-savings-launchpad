@@ -13,6 +13,8 @@ import {
   Users,
 } from "lucide-react";
 
+import { Button } from "@/components/ui/button";
+
 import { landingQueryOptions } from "@/lib/landing-data";
 import { recordTrackingEvent } from "@/lib/tracking";
 import { canLoadPixel, trackPageView, trackViewContent } from "@/lib/meta-pixel";
@@ -37,9 +39,9 @@ function HeroStart({ text }: { text: string }) {
 function Header({ content, runtime }: { content: LandingContent; runtime: RuntimeConfig }) {
   return (
     <header className="border-b border-border/70 bg-background/95">
-      <div className="mx-auto flex h-[4.5rem] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="/" className="flex items-center gap-2.5" aria-label="AI Subscription Masterclass home">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground">
+      <div className="mx-auto grid min-h-[4.5rem] max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 sm:flex sm:justify-between px-4 sm:px-6 lg:px-8">
+        <a href="/" className="flex min-w-0 items-center gap-2.5" aria-label="AI Subscription Masterclass home">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground">
             <GraduationCap className="size-5" />
           </span>
           <span className="max-w-40 text-[0.7rem] font-extrabold leading-tight tracking-tight text-foreground sm:max-w-none sm:text-sm">
@@ -65,12 +67,12 @@ function Hero({ content, runtime }: { content: LandingContent; runtime: RuntimeC
       <div aria-hidden="true" className="pointer-events-none absolute -right-28 -top-28 size-80 rounded-full bg-primary-soft/70 blur-3xl" />
       <div aria-hidden="true" className="pointer-events-none absolute -bottom-40 -left-32 size-80 rounded-full bg-highlight/20 blur-3xl" />
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.18fr_0.82fr] lg:gap-16">
-        <div>
-          <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-3 py-2 text-[0.61rem] font-extrabold tracking-[0.09em] text-accent-foreground sm:text-[0.68rem]">
+        <div className="min-w-0">
+          <div className="mb-5 inline-flex max-w-full items-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-3 py-2 text-[0.61rem] font-extrabold tracking-[0.09em] text-accent-foreground sm:text-[0.68rem]">
             <Sparkles className="size-3.5 shrink-0" />
             {content.badge}
           </div>
-          <h1 className="text-[2rem] font-extrabold leading-[1.13] tracking-[-0.045em] text-foreground sm:text-5xl sm:leading-[1.1] lg:text-[3.5rem]">
+          <h1 className="text-[2rem] font-extrabold leading-[1.13] tracking-normal wrap-anywhere text-foreground sm:text-5xl sm:leading-[1.1] lg:text-[3.5rem]">
             <HeroStart text={content.headline_start} />{" "}
             <span className="my-1 inline rounded-lg bg-highlight px-2 py-0.5 box-decoration-clone text-highlight-foreground">
               {content.headline_highlight}
@@ -80,10 +82,10 @@ function Hero({ content, runtime }: { content: LandingContent; runtime: RuntimeC
           <p className="mt-6 max-w-2xl text-[0.95rem] leading-7 text-muted-foreground sm:text-lg sm:leading-8">
             {content.supporting_text}
           </p>
-          <div className="mt-7 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+          <div className="mt-7 flex flex-col items-stretch gap-4 sm:flex-row sm:flex-wrap sm:items-center">
             <ConversionLink url={content.cta_url} label={content.cta_text} location="hero" runtime={runtime} />
             <div className="flex items-center gap-2 text-xs font-bold text-muted-foreground">
-              <ShieldCheck className="size-5 text-primary" />
+              <ShieldCheck className="size-5 shrink-0 text-primary" />
               Practical learning. Supportive community.
             </div>
           </div>
@@ -103,26 +105,26 @@ function Hero({ content, runtime }: { content: LandingContent; runtime: RuntimeC
               </span>
               <BadgeCheck className="size-6 text-highlight" />
             </div>
-            <div className="mt-9 flex items-center gap-4">
+            <div className="mt-9 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3 sm:gap-4">
               <div className="flex size-16 shrink-0 items-center justify-center rounded-2xl bg-background p-3 shadow-sm sm:size-20">
                 <img src="/logos/chatgpt.svg" alt="ChatGPT logo" width="64" height="64" className="size-full object-contain" />
               </div>
               <div>
                 <p className="text-sm font-medium text-background/70">OPENAI</p>
-                <p className="mt-1 text-2xl font-extrabold tracking-tight sm:text-3xl">ChatGPT <span className="text-highlight">Plus</span></p>
+                <p className="mt-1 text-xl font-extrabold tracking-normal sm:text-3xl">ChatGPT <span className="text-highlight">Plus</span></p>
               </div>
             </div>
             <div className="my-7 h-px bg-background/15" />
             <p className="text-xs font-extrabold tracking-[0.14em] text-background/65">LEARN HOW TO ACCESS IT</p>
-            <div className="mt-3 inline-flex rounded-xl bg-highlight px-4 py-3 text-xl font-extrabold tracking-tight text-highlight-foreground sm:text-2xl">
+            <div className="mt-3 inline-flex max-w-full wrap-anywhere rounded-xl bg-highlight px-4 py-3 text-xl font-extrabold tracking-tight text-highlight-foreground sm:text-2xl">
               {content.headline_highlight}
             </div>
             <p className="mt-5 text-sm leading-6 text-background/70">
               Clear video guidance, practical support and insights into other affordable AI subscriptions.
             </p>
           </div>
-          <div className="absolute -bottom-5 -right-2 flex items-center gap-2 rounded-xl border border-border bg-card px-4 py-3 text-xs font-extrabold text-foreground shadow-(--shadow-card) sm:-right-5">
-            <span className="flex size-7 items-center justify-center rounded-lg bg-bonus-soft text-bonus"><Gift className="size-4" /></span>
+          <div className="relative mx-auto -mt-3 flex w-fit max-w-full items-center gap-2 sm:absolute sm:-bottom-5 sm:-right-5 sm:mt-0 rounded-xl border border-border bg-card px-4 py-3 text-xs font-extrabold text-foreground shadow-(--shadow-card) sm:-right-5">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-bonus-soft text-bonus"><Gift className="size-4" /></span>
             3 exclusive bonuses included
           </div>
         </div>
@@ -148,7 +150,7 @@ function Benefits({ content }: { content: LandingContent }) {
           {content.benefits.map((benefit, index) => {
             const Icon = benefitIcons[index] || BookOpenCheck;
             return (
-              <article key={benefit.title} className="rounded-2xl border border-border bg-card p-6 shadow-(--shadow-card) transition-transform duration-200 hover:-translate-y-1 sm:p-7">
+              <article key={benefit.title} className="rounded-2xl border border-border bg-card min-w-0 wrap-anywhere p-6 shadow-(--shadow-card) transition-transform duration-200 hover:-translate-y-1 sm:p-7">
                 <div className="flex items-center justify-between">
                   <span className="flex size-12 items-center justify-center rounded-xl bg-primary-soft text-primary-dark"><Icon className="size-6" /></span>
                   <span className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground"><Check className="size-4" strokeWidth={3} /></span>
@@ -174,16 +176,16 @@ function Bonuses({ content, runtime }: { content: LandingContent; runtime: Runti
             <span className="inline-flex items-center gap-2 rounded-full bg-bonus-foreground/12 px-3 py-2 text-[0.65rem] font-extrabold tracking-[0.13em]">
               <Gift className="size-4" /> INCLUDED FOR MEMBERS
             </span>
-            <h2 className="mt-5 text-3xl font-extrabold tracking-[-0.035em] sm:text-4xl">{content.bonuses_heading}</h2>
+            <h2 className="mt-5 wrap-anywhere text-3xl font-extrabold tracking-[-0.035em] sm:text-4xl">{content.bonuses_heading}</h2>
             <p className="mt-4 text-sm leading-6 text-bonus-foreground/75">
               Go beyond subscriptions with extra practical skills for building and promoting your digital services.
             </p>
           </div>
           <div className="space-y-3">
             {content.bonuses.map((bonus, index) => (
-              <div key={bonus} className="flex items-center gap-4 rounded-xl border border-bonus-foreground/15 bg-bonus-foreground/10 p-4 sm:p-5">
+              <div key={bonus} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-bonus-foreground/15 bg-bonus-foreground/10 p-4 sm:p-5">
                 <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-highlight text-sm font-extrabold text-highlight-foreground">{index + 1}</span>
-                <p className="text-sm font-extrabold leading-5 tracking-tight sm:text-base">{bonus}</p>
+                <p className="min-w-0 wrap-anywhere text-sm font-extrabold leading-5 tracking-normal sm:text-base">{bonus}</p>
                 <Check className="ml-auto size-5 shrink-0 text-highlight" />
               </div>
             ))}
@@ -202,7 +204,7 @@ function FinalCta({ content, runtime }: { content: LandingContent; runtime: Runt
     <section className="bg-primary-soft px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
       <div className="mx-auto max-w-4xl text-center">
         <span className="mx-auto flex size-14 items-center justify-center rounded-2xl bg-primary text-primary-foreground shadow-(--shadow-button)"><WhatsAppIcon className="size-7" /></span>
-        <h2 className="mt-6 text-3xl font-extrabold leading-tight tracking-[-0.04em] text-foreground sm:text-5xl">{content.final_heading}</h2>
+        <h2 className="mt-6 wrap-anywhere text-3xl font-extrabold leading-tight tracking-[-0.04em] text-foreground sm:text-5xl">{content.final_heading}</h2>
         <p className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-muted-foreground sm:text-base">{content.final_text}</p>
         <ConversionLink url={content.cta_url} label={content.cta_text} location="footer" runtime={runtime} className="mt-8" />
         <p className="mt-5 flex items-center justify-center gap-2 text-xs font-semibold text-muted-foreground">
@@ -227,12 +229,12 @@ function ConsentBanner({ runtime, onChoice }: { runtime: RuntimeConfig; onChoice
   };
 
   return (
-    <aside className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-2xl border border-border bg-card p-4 shadow-(--shadow-soft) sm:p-5" aria-label="Privacy choices">
+    <aside className="fixed inset-x-3 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-50 mx-auto max-h-[calc(100dvh-1.5rem)] max-w-xl overflow-y-auto rounded-2xl border border-border bg-card p-4 shadow-(--shadow-soft) sm:p-5" aria-label="Privacy choices">
       <p className="text-sm font-extrabold text-foreground">Your privacy, your choice</p>
       <p className="mt-1.5 text-xs leading-5 text-muted-foreground">Allow Meta Pixel to measure page activity and WhatsApp click intent from this site. Declining keeps the Pixel off.</p>
-      <div className="mt-4 flex gap-2">
-        <button onClick={() => choose("accepted")} className="min-h-10 flex-1 rounded-lg bg-primary px-4 text-xs font-extrabold text-primary-foreground hover:bg-primary-dark">Allow measurement</button>
-        <button onClick={() => choose("declined")} className="min-h-10 flex-1 rounded-lg border border-border bg-background px-4 text-xs font-extrabold text-foreground hover:bg-secondary">Decline</button>
+      <div className="mt-4 grid grid-cols-1 gap-2 min-[360px]:grid-cols-2">
+        <Button onClick={() => choose("accepted")} className="h-auto min-h-11 whitespace-normal rounded-lg bg-primary px-4 text-xs font-extrabold text-primary-foreground hover:bg-primary-dark">Allow measurement</Button>
+        <Button variant="outline" onClick={() => choose("declined")} className="h-auto min-h-11 whitespace-normal rounded-lg border border-border bg-background px-4 text-xs font-extrabold text-foreground hover:bg-secondary">Decline</Button>
       </div>
     </aside>
   );

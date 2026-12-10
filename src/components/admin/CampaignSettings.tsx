@@ -98,7 +98,7 @@ export function CampaignSettings() {
             <Field label="Countdown duration (minutes)"><AdminInput type="number" min={1} max={10080} value={minutes} onChange={(event) => setMinutes(Number(event.target.value))} /></Field>
           </div>
           <Field label="Main CTA destination" hint="All primary and secondary conversion buttons use this destination."><AdminInput type="url" value={url} onChange={(event) => setUrl(event.target.value)} /></Field>
-          <Field label="Campaign status"><select value={status} onChange={(event) => setStatus(event.target.value)} className="min-h-11 w-full rounded-xl border border-input bg-background px-3.5 text-sm outline-none focus:border-primary"><option value="active">Active</option><option value="draft">Draft</option><option value="paused">Paused</option><option value="ended">Ended</option></select></Field>
+          <Field label="Campaign status"><select value={status} onChange={(event) => setStatus(event.target.value)} className="min-h-11 w-full min-w-0 max-w-full rounded-xl border border-input bg-background px-3.5 text-base outline-none sm:text-sm focus:border-primary"><option value="active">Active</option><option value="draft">Draft</option><option value="paused">Paused</option><option value="ended">Ended</option></select></Field>
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Optional campaign start"><AdminInput type="datetime-local" value={startDate} onChange={(event) => setStartDate(event.target.value)} /></Field>
             <Field label="Optional campaign end"><AdminInput type="datetime-local" value={endDate} onChange={(event) => setEndDate(event.target.value)} /></Field>

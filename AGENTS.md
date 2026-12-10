@@ -38,3 +38,4 @@ use the editor.
 - Published landing content lives in `content_json`, while edits are staged in `draft_json` until Publish Changes copies the draft over.
 - Public analytics writes go only through the validated, rate-limited `record_tracking_event` RPC; anonymous roles receive no direct table writes.
 - Meta Pixel is loaded client-side only after configuration and consent allow it; future server-side conversion work must use authenticated server boundaries without exposing tokens.
+- Use the shared Sheet for mobile admin navigation and shrinkable containers for admin cards, fields, charts, and tables; focus containment and intrinsic-width control keep every view usable on phones.

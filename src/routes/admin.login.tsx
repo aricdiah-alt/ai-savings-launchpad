@@ -56,10 +56,10 @@ function AdminLogin() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-secondary/55 px-4 py-10">
+    <main className="flex min-h-dvh items-center justify-center bg-secondary/55 px-4 py-10">
       <div className="w-full max-w-md">
-        <a href="/" className="mb-7 flex items-center justify-center gap-2 text-sm font-extrabold text-foreground"><span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground"><GraduationCap className="size-5" /></span>AI SUBSCRIPTION MASTERCLASS</a>
-        <section className="rounded-2xl border border-border bg-card p-6 shadow-(--shadow-soft) sm:p-8">
+        <a href="/" className="mb-7 flex min-w-0 items-center justify-center gap-3 text-xs sm:text-sm font-extrabold text-foreground"><span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary text-primary-foreground"><GraduationCap className="size-5" /></span>AI SUBSCRIPTION MASTERCLASS</a>
+        <section className="rounded-2xl border border-border bg-card p-5 shadow-(--shadow-soft) sm:p-8">
           <div className="mb-7 text-center"><span className="mx-auto flex size-12 items-center justify-center rounded-xl bg-primary-soft text-primary-dark"><LockKeyhole className="size-5" /></span><h1 className="mt-4 text-2xl font-extrabold tracking-tight">Administrator login</h1><p className="mt-2 text-sm text-muted-foreground">Only authorized administrators can continue.</p></div>
           {!isSupabaseConfigured ? (
             <div className="rounded-xl border border-highlight/60 bg-highlight/25 p-4 text-sm leading-6 text-highlight-foreground">Connect your external Supabase project using the environment variables, run the supplied SQL setup, and create an admin user before signing in.</div>

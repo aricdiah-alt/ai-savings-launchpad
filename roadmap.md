@@ -1,5 +1,7 @@
 # AI Subscription Masterclass
 
+- [ ] Improve phone layouts across the home page, sign-in, and all admin views; verify narrow-phone, tablet, and desktop sizing
+
 - [x] Restore app connection helpers outside generated files and verify typed analytics after Supabase connection
 
 - [x] Verify the reported home-route conflict and administrator login search errors against the current route tree

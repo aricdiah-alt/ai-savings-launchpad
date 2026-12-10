@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   BarChart3,
@@ -23,6 +23,8 @@ import { Integrations } from "@/components/admin/Integrations";
 import { Analytics } from "@/components/admin/Analytics";
 import { CampaignSettings } from "@/components/admin/CampaignSettings";
 import { AdminSettings } from "@/components/admin/AdminSettings";
+import { Button } from "@/components/ui/button";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
@@ -62,6 +64,15 @@ function AdminDashboard() {
   const router = useRouter();
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    const desktop = window.matchMedia("(min-width: 1024px)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setMenuOpen(false);
+    };
+    desktop.addEventListener("change", closeOnDesktop);
+    return () => desktop.removeEventListener("change", closeOnDesktop);
+  }, []);
+
   const changeView = (next: AdminView) => {
     setView(next);
     setMenuOpen(false);
@@ -79,33 +90,41 @@ function AdminDashboard() {
   };
 
   const sidebar = (
-    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
-      <div className="flex h-20 items-center gap-3 border-b border-sidebar-border px-5">
+    <div className="flex h-full min-h-0 flex-col bg-sidebar text-sidebar-foreground">
+      <div className="grid min-h-20 shrink-0 grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 border-b border-sidebar-border px-4">
         <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground"><GraduationCap className="size-5" /></span>
-        <div><p className="text-xs font-extrabold leading-4">AI SUBSCRIPTION</p><p className="text-[0.62rem] font-bold tracking-[0.12em] text-sidebar-primary">MASTERCLASS ADMIN</p></div>
-        <button onClick={() => setMenuOpen(false)} className="ml-auto rounded-lg p-2 text-sidebar-foreground lg:hidden" aria-label="Close menu"><X className="size-5" /></button>
+        <div className="min-w-0"><p className="text-xs font-extrabold leading-4">AI SUBSCRIPTION</p><p className="text-[0.62rem] font-bold text-sidebar-primary">MASTERCLASS ADMIN</p></div>
+        <Button variant="ghost" size="icon" onClick={() => setMenuOpen(false)} className="size-11 shrink-0 text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground lg:hidden" aria-label="Close menu"><X className="size-5" /></Button>
       </div>
-      <nav className="admin-scrollbar flex-1 space-y-1.5 overflow-y-auto p-4" aria-label="Admin navigation">
+      <nav className="admin-scrollbar min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain p-4" aria-label="Admin navigation">
         <p className="mb-3 px-3 text-[0.58rem] font-extrabold tracking-[0.16em] text-sidebar-foreground/45">WORKSPACE</p>
-        {navigation.map((item) => <button key={item.id} onClick={() => changeView(item.id)} className={cn("flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-bold transition-colors", view === item.id ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-sidebar-foreground/65 hover:bg-sidebar-accent/65 hover:text-sidebar-accent-foreground")}><item.icon className={cn("size-4 shrink-0", view === item.id && "text-sidebar-primary")} />{item.label}</button>)}
+        {navigation.map((item) => <Button variant="ghost" key={item.id} onClick={() => changeView(item.id)} aria-current={view === item.id ? "page" : undefined} className={cn("flex h-auto min-h-11 w-full justify-start gap-3 whitespace-normal rounded-xl px-3 py-3 text-left text-xs font-bold transition-colors", view === item.id ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-sidebar-foreground/65 hover:bg-sidebar-accent/65 hover:text-sidebar-accent-foreground")}><item.icon className={cn("size-4 shrink-0", view === item.id && "text-sidebar-primary")} /><span className="min-w-0">{item.label}</span></Button>)}
       </nav>
-      <div className="border-t border-sidebar-border p-4">
+      <div className="shrink-0 border-t border-sidebar-border p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <a href="/" target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-bold text-sidebar-foreground/65 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"><ExternalLink className="size-4" /> View public page</a>
-        <button onClick={logout} disabled={signingOut} className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-xs font-bold text-sidebar-foreground/65 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground disabled:opacity-50"><LogOut className="size-4" /> {signingOut ? "Signing out…" : "Logout"}</button>
+        <Button variant="ghost" onClick={logout} disabled={signingOut} className="mt-1 flex min-h-11 w-full justify-start gap-3 rounded-xl px-3 text-xs font-bold text-sidebar-foreground/65 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground disabled:opacity-50"><LogOut className="size-4" /> {signingOut ? "Signing out…" : "Logout"}</Button>
       </div>
     </div>
   );
 
   return (
-    <div className="min-h-screen bg-secondary/35">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 lg:block">{sidebar}</aside>
-      {menuOpen && <div className="fixed inset-0 z-50 lg:hidden"><button className="absolute inset-0 bg-foreground/50" onClick={() => setMenuOpen(false)} aria-label="Close menu overlay" /><aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] shadow-(--shadow-soft)">{sidebar}</aside></div>}
-      <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur sm:px-6 lg:px-8">
-          <div className="flex items-center gap-3"><button onClick={() => setMenuOpen(true)} className="rounded-lg border border-border p-2 text-foreground lg:hidden" aria-label="Open admin menu"><Menu className="size-5" /></button><div><p className="text-xs font-extrabold text-foreground sm:text-sm">{navigation.find((item) => item.id === view)?.label}</p><p className="hidden text-[0.62rem] text-muted-foreground sm:block">AI Subscription Masterclass</p></div></div>
-          <span className="rounded-full bg-primary-soft px-3 py-1.5 text-[0.62rem] font-extrabold text-accent-foreground">ADMIN</span>
+    <div className="min-h-dvh bg-secondary/35">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden h-dvh w-64 lg:block">{sidebar}</aside>
+      <div className="min-w-0 lg:pl-64">
+        <header className="sticky top-0 z-30 grid min-h-16 grid-cols-[minmax(0,1fr)_auto] items-center gap-3 border-b border-border bg-background/95 px-4 py-2 backdrop-blur sm:flex sm:justify-between sm:px-6 lg:px-8">
+          <div className="flex min-w-0 items-center gap-3">
+            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+              <SheetTrigger asChild><Button variant="outline" size="icon" className="size-11 shrink-0 lg:hidden" aria-label="Open admin menu"><Menu className="size-5" /></Button></SheetTrigger>
+              <SheetContent side="left" aria-describedby={undefined} className="h-dvh w-72 max-w-[90vw] border-sidebar-border bg-sidebar p-0 sm:max-w-72 [&>button]:hidden">
+                <SheetTitle className="sr-only">Admin navigation</SheetTitle>
+                {sidebar}
+              </SheetContent>
+            </Sheet>
+            <div className="min-w-0"><p className="truncate text-xs font-extrabold text-foreground sm:text-sm">{navigation.find((item) => item.id === view)?.label}</p><p className="hidden text-[0.62rem] text-muted-foreground sm:block">AI Subscription Masterclass</p></div>
+          </div>
+          <span className="shrink-0 rounded-full bg-primary-soft px-3 py-1.5 text-[0.62rem] font-extrabold text-accent-foreground">ADMIN</span>
         </header>
-        <main className="mx-auto max-w-[1500px] p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto w-full min-w-0 max-w-[1500px] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-6 lg:p-8">
           {view === "overview" && <Overview />}
           {view === "content" && <ContentEditor />}
           {view === "integrations" && <Integrations />}

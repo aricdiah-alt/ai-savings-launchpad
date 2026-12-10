@@ -124,8 +124,8 @@ export function AdminSettings() {
       />
       <div className="grid gap-5 xl:grid-cols-2">
         <AdminCard>
-          <div className="mb-5 flex items-center gap-3">
-            <span className="flex size-11 items-center justify-center rounded-xl bg-primary-soft text-primary-dark">
+          <div className="mb-5 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-3">
+            <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary-dark">
               <UserRound className="size-5" />
             </span>
             <div>
@@ -143,9 +143,9 @@ export function AdminSettings() {
             </Field>
             <Field label="Email address"><AdminInput value={data.user.email || ""} disabled /></Field>
             <div className="flex items-center gap-2 rounded-xl bg-primary-soft p-3 text-xs font-bold text-accent-foreground">
-              <ShieldCheck className="size-4" /> Authorized administrator
+              <ShieldCheck className="size-4 shrink-0" /> Authorized administrator
             </div>
-            <AdminButton loading={savingProfile} onClick={saveProfile} className="self-start">
+            <AdminButton loading={savingProfile} onClick={saveProfile} className="w-full sm:w-auto sm:self-start">
               <Save className="size-4" /> Save profile
             </AdminButton>
           </div>
@@ -158,7 +158,7 @@ export function AdminSettings() {
           <div className="mt-5 grid gap-5">
             <Field label="Page title"><AdminInput value={title} onChange={(event) => setTitle(event.target.value)} /></Field>
             <Field label="Meta description"><AdminTextarea value={description} onChange={(event) => setDescription(event.target.value)} /></Field>
-            <AdminButton loading={savingSeo} onClick={saveSeo} className="self-start">
+            <AdminButton loading={savingSeo} onClick={saveSeo} className="w-full sm:w-auto sm:self-start">
               <Save className="size-4" /> Save SEO settings
             </AdminButton>
           </div>

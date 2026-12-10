@@ -45,7 +45,7 @@ export function ConversionLink({
         void recordTrackingEvent("lead", location);
       }}
       className={cn(
-        "group inline-flex min-h-12 items-center justify-center gap-2.5 rounded-xl px-5 text-center text-[0.77rem] font-extrabold tracking-[0.02em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
+        "group inline-flex w-full min-w-0 max-w-full min-h-12 sm:w-auto items-center justify-center gap-2.5 rounded-xl px-4 py-3 text-center sm:px-5 text-[0.77rem] font-extrabold tracking-[0.02em] transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring",
         compact ? "sm:min-h-11 sm:px-4" : "sm:min-h-14 sm:px-7 sm:text-sm",
         variant === "primary" &&
           "bg-primary text-primary-foreground shadow-(--shadow-button) hover:-translate-y-0.5 hover:bg-primary-dark",
@@ -56,7 +56,7 @@ export function ConversionLink({
       )}
     >
       <WhatsAppIcon className={cn("size-5 shrink-0", !compact && "sm:size-6")} />
-      <span>{label}</span>
+      <span className="min-w-0 wrap-anywhere">{label}</span>
       <ArrowUpRight className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </a>
   );

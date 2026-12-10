@@ -195,7 +195,7 @@ export function ContentEditor() {
             <Toggle checked={draft.show_logos} onChange={(value) => update("show_logos", value)} label="Show AI logo marquee" />
           </div>
         </AdminCard>
-        <div className="sticky bottom-3 z-20 flex flex-col gap-2 rounded-2xl border border-border bg-card p-3 shadow-(--shadow-soft) sm:flex-row sm:justify-end">
+        <div className="sticky bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-20 flex flex-col gap-2 rounded-2xl border border-border bg-card p-3 shadow-(--shadow-soft) sm:flex-row sm:justify-end">
           <AdminButton variant="secondary" loading={saving} onClick={saveDraft}><Save className="size-4" /> Save Changes</AdminButton>
           <AdminButton loading={publishing} onClick={publish}><Send className="size-4" /> Publish Changes</AdminButton>
         </div>
