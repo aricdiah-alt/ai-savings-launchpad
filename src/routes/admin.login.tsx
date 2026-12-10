@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { GraduationCap, LockKeyhole, Mail } from "lucide-react";
 import { toast } from "sonner";
@@ -8,7 +8,7 @@ import { AdminButton, AdminInput, Field } from "@/components/admin/ui";
 
 export const Route = createFileRoute("/admin/login")({
   validateSearch: (search: Record<string, unknown>) => ({
-    error: typeof search.error === "string" ? search.error : null,
+    error: typeof search["error"] === "string" ? search["error"] : null,
   }),
   head: () => ({
     meta: [
@@ -31,7 +31,7 @@ function AdminLogin() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  const handleLogin = async (event: React.FormEvent) => {
+  const handleLogin = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     if (!supabase) return;
     setLoading(true);

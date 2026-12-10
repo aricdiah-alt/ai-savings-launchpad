@@ -1,20 +1,22 @@
 import { useState } from "react";
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, useRouter } from "@tanstack/react-router";
 import {
   BarChart3,
-  Blocks,
+  ExternalLink,
+  FilePenLine,
   GraduationCap,
   LayoutDashboard,
   LogOut,
+  Menu,
   Megaphone,
-  PenSquare,
-  ShieldCheck,
+  PlugZap,
+  Settings,
+  X,
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { isSupabaseConfigured, supabase } from "@/integrations/supabase/client";
+import { supabase } from "@/integrations/supabase/client";
 import { cn } from "@/lib/utils";
-import { EmptyConnection } from "@/components/admin/ui";
 import { Overview } from "@/components/admin/Overview";
 import { ContentEditor } from "@/components/admin/ContentEditor";
 import { Integrations } from "@/components/admin/Integrations";
@@ -26,126 +28,90 @@ export const Route = createFileRoute("/_authenticated/admin")({
   head: () => ({
     meta: [
       { title: "Admin Dashboard | AI Subscription Masterclass" },
-      {
-        name: "description",
-        content:
-          "Manage the AI Subscription Masterclass landing page, integrations, analytics and campaign settings.",
-      },
+      { name: "description", content: "Manage landing content, campaigns, integrations and visitor analytics." },
+      { property: "og:title", content: "Admin Dashboard | AI Subscription Masterclass" },
+      { property: "og:description", content: "Manage landing content, campaigns, integrations and visitor analytics." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex,nofollow" },
+      { property: "og:title", content: "Admin Dashboard | AI Subscription Masterclass" },
+      { property: "og:description", content: "Manage the AI Subscription Masterclass landing page, integrations, analytics and campaign settings." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminDashboard,
 });
 
-type AdminSection = "overview" | "editor" | "integrations" | "analytics" | "campaign" | "settings";
+type AdminView = "overview" | "content" | "integrations" | "analytics" | "campaign" | "settings";
 
-const SECTIONS: { id: AdminSection; label: string; icon: typeof LayoutDashboard }[] = [
-  { id: "overview", label: "Overview", icon: LayoutDashboard },
-  { id: "editor", label: "Landing Page Editor", icon: PenSquare },
-  { id: "integrations", label: "Integrations", icon: Blocks },
-  { id: "analytics", label: "Visitor Analytics", icon: BarChart3 },
-  { id: "campaign", label: "Campaign Settings", icon: Megaphone },
-  { id: "settings", label: "Admin Settings", icon: ShieldCheck },
+const navigation = [
+  { id: "overview" as const, label: "Overview", icon: LayoutDashboard },
+  { id: "content" as const, label: "Landing Page Editor", icon: FilePenLine },
+  { id: "integrations" as const, label: "Integrations", icon: PlugZap },
+  { id: "analytics" as const, label: "Visitor Analytics", icon: BarChart3 },
+  { id: "campaign" as const, label: "Campaign Settings", icon: Megaphone },
+  { id: "settings" as const, label: "Admin Settings", icon: Settings },
 ];
 
 function AdminDashboard() {
+  const [view, setView] = useState<AdminView>("overview");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const navigate = useNavigate();
-  const [section, setSection] = useState<AdminSection>("overview");
-  const [loggingOut, setLoggingOut] = useState(false);
+  const router = useRouter();
+  const { queryClient } = Route.useRouteContext();
+
+  const changeView = (next: AdminView) => {
+    setView(next);
+    setMenuOpen(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   const logout = async () => {
     if (!supabase) return;
-    setLoggingOut(true);
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      toast.error(error.message);
-      setLoggingOut(false);
-      return;
-    }
+    setSigningOut(true);
+    await queryClient.cancelQueries();
+    queryClient.clear();
+    await supabase.auth.signOut();
+    await router.invalidate();
     await navigate({ to: "/admin/login", search: { error: null }, replace: true });
   };
 
+  const sidebar = (
+    <div className="flex h-full flex-col bg-sidebar text-sidebar-foreground">
+      <div className="flex h-20 items-center gap-3 border-b border-sidebar-border px-5">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-sidebar-primary text-sidebar-primary-foreground"><GraduationCap className="size-5" /></span>
+        <div><p className="text-xs font-extrabold leading-4">AI SUBSCRIPTION</p><p className="text-[0.62rem] font-bold tracking-[0.12em] text-sidebar-primary">MASTERCLASS ADMIN</p></div>
+        <button onClick={() => setMenuOpen(false)} className="ml-auto rounded-lg p-2 text-sidebar-foreground lg:hidden" aria-label="Close menu"><X className="size-5" /></button>
+      </div>
+      <nav className="admin-scrollbar flex-1 space-y-1.5 overflow-y-auto p-4" aria-label="Admin navigation">
+        <p className="mb-3 px-3 text-[0.58rem] font-extrabold tracking-[0.16em] text-sidebar-foreground/45">WORKSPACE</p>
+        {navigation.map((item) => <button key={item.id} onClick={() => changeView(item.id)} className={cn("flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-left text-xs font-bold transition-colors", view === item.id ? "bg-sidebar-accent text-sidebar-accent-foreground" : "text-sidebar-foreground/65 hover:bg-sidebar-accent/65 hover:text-sidebar-accent-foreground")}><item.icon className={cn("size-4 shrink-0", view === item.id && "text-sidebar-primary")} />{item.label}</button>)}
+      </nav>
+      <div className="border-t border-sidebar-border p-4">
+        <a href="/" target="_blank" rel="noreferrer" className="flex min-h-11 items-center gap-3 rounded-xl px-3 text-xs font-bold text-sidebar-foreground/65 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"><ExternalLink className="size-4" /> View public page</a>
+        <button onClick={logout} disabled={signingOut} className="mt-1 flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-xs font-bold text-sidebar-foreground/65 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground disabled:opacity-50"><LogOut className="size-4" /> {signingOut ? "Signing out…" : "Logout"}</button>
+      </div>
+    </div>
+  );
+
   return (
-    <div className="min-h-screen bg-secondary/55">
-      <div className="mx-auto flex w-full max-w-[110rem] flex-col lg:min-h-screen lg:flex-row">
-        <aside className="border-b border-border bg-card lg:sticky lg:top-0 lg:flex lg:h-screen lg:w-72 lg:shrink-0 lg:flex-col lg:border-b-0 lg:border-r">
-          <div className="flex items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-6 lg:py-6">
-            <a href="/" className="flex items-center gap-2.5" aria-label="View public landing page">
-              <span className="flex size-10 items-center justify-center rounded-xl bg-primary text-primary-foreground">
-                <GraduationCap className="size-5" />
-              </span>
-              <span className="text-[0.7rem] font-extrabold leading-tight tracking-tight text-foreground sm:text-xs">
-                AI SUBSCRIPTION
-                <br />
-                <span className="text-primary">MASTERCLASS</span>
-              </span>
-            </a>
-            <span className="rounded-full bg-primary-soft px-3 py-1.5 text-[0.62rem] font-extrabold tracking-wider text-accent-foreground">
-              ADMIN
-            </span>
-          </div>
-
-          <nav
-            aria-label="Admin dashboard"
-            className="flex gap-1.5 overflow-x-auto px-4 pb-4 sm:px-6 lg:flex-1 lg:flex-col lg:overflow-visible lg:px-4 lg:pb-0"
-          >
-            {SECTIONS.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => setSection(item.id)}
-                aria-current={section === item.id ? "page" : undefined}
-                className={cn(
-                  "inline-flex min-h-11 shrink-0 items-center gap-2.5 rounded-xl px-3.5 text-left text-xs font-extrabold transition-colors",
-                  section === item.id
-                    ? "bg-primary text-primary-foreground"
-                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
-                )}
-              >
-                <item.icon className="size-4 shrink-0" />
-                {item.label}
-              </button>
-            ))}
-          </nav>
-
-          <div className="hidden px-4 pb-6 pt-4 lg:block">
-            <button
-              type="button"
-              onClick={logout}
-              disabled={loggingOut}
-              className="inline-flex min-h-11 w-full items-center gap-2.5 rounded-xl px-3.5 text-left text-xs font-extrabold text-muted-foreground transition-colors hover:bg-destructive/10 hover:text-destructive disabled:cursor-not-allowed disabled:opacity-55"
-            >
-              <LogOut className="size-4 shrink-0" />
-              {loggingOut ? "Signing out…" : "Logout"}
-            </button>
-          </div>
-        </aside>
-
-        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
-          {!isSupabaseConfigured ? (
-            <EmptyConnection />
-          ) : (
-            <>
-              {section === "overview" && <Overview />}
-              {section === "editor" && <ContentEditor />}
-              {section === "integrations" && <Integrations />}
-              {section === "analytics" && <Analytics />}
-              {section === "campaign" && <CampaignSettings />}
-              {section === "settings" && <AdminSettings />}
-            </>
-          )}
-
-          <div className="mt-8 lg:hidden">
-            <button
-              type="button"
-              onClick={logout}
-              disabled={loggingOut}
-              className="inline-flex min-h-11 items-center gap-2.5 rounded-xl border border-border bg-card px-4 text-xs font-extrabold text-foreground disabled:cursor-not-allowed disabled:opacity-55"
-            >
-              <LogOut className="size-4" />
-              {loggingOut ? "Signing out…" : "Logout"}
-            </button>
-          </div>
+    <div className="min-h-screen bg-secondary/35">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 lg:block">{sidebar}</aside>
+      {menuOpen && <div className="fixed inset-0 z-50 lg:hidden"><button className="absolute inset-0 bg-foreground/50" onClick={() => setMenuOpen(false)} aria-label="Close menu overlay" /><aside className="absolute inset-y-0 left-0 w-72 max-w-[85vw] shadow-(--shadow-soft)">{sidebar}</aside></div>}
+      <div className="lg:pl-64">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur sm:px-6 lg:px-8">
+          <div className="flex items-center gap-3"><button onClick={() => setMenuOpen(true)} className="rounded-lg border border-border p-2 text-foreground lg:hidden" aria-label="Open admin menu"><Menu className="size-5" /></button><div><p className="text-xs font-extrabold text-foreground sm:text-sm">{navigation.find((item) => item.id === view)?.label}</p><p className="hidden text-[0.62rem] text-muted-foreground sm:block">AI Subscription Masterclass</p></div></div>
+          <span className="rounded-full bg-primary-soft px-3 py-1.5 text-[0.62rem] font-extrabold text-accent-foreground">ADMIN</span>
+        </header>
+        <main className="mx-auto max-w-[1500px] p-4 sm:p-6 lg:p-8">
+          {view === "overview" && <Overview />}
+          {view === "content" && <ContentEditor />}
+          {view === "integrations" && <Integrations />}
+          {view === "analytics" && <Analytics />}
+          {view === "campaign" && <CampaignSettings />}
+          {view === "settings" && <AdminSettings />}
         </main>
       </div>
     </div>

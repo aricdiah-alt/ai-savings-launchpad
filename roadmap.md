@@ -1,8 +1,10 @@
 # AI Subscription Masterclass
 
-- [ ] Build the responsive public landing page and persistent countdown
-- [ ] Add secure external Supabase client, SQL schema, RLS, seeds, and setup guide
-- [ ] Implement dynamic content, campaign settings, and configurable Meta Pixel
-- [ ] Build admin login, authorization guard, dashboard, editor, integrations, analytics, and settings, including editable display names
-- [ ] Add focused tracking/countdown tests and verify desktop/mobile flows
-- [ ] Document external Supabase connection, first-admin creation, and deployment
+- [x] Verify the reported home-route conflict and administrator login search errors against the current route tree
+- [x] Build the responsive public landing page and persistent countdown
+- [x] Add secure external Supabase client, SQL schema, RLS, seeds, and setup guide
+- [x] Implement dynamic content, campaign settings, and configurable Meta Pixel
+- [x] Build admin login, authorization guard, dashboard, editor, integrations, analytics, and settings, including editable display names
+- [x] Add focused tracking/countdown tests and verify desktop/mobile public flows
+- [x] Document external Supabase connection, first-admin creation, and deployment
+- [ ] Verify live admin login, publishing, stored analytics, and Meta provider receipt — blocked until the user connects their external Supabase project and creates an administrator
