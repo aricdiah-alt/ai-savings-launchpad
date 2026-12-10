@@ -242,12 +242,15 @@ export function LandingPage() {
   const { data } = useSuspenseQuery(landingQueryOptions);
   const { content, runtime } = data;
   const viewContentRef = useRef<HTMLDivElement>(null);
-  const [, setConsentVersion] = useState(0);
+  const [consentVersion, setConsentVersion] = useState(0);
 
   useEffect(() => {
     void recordTrackingEvent("page_view");
+  }, []);
+
+  useEffect(() => {
     trackPageView(runtime);
-  }, [runtime]);
+  }, [runtime, consentVersion]);
 
   useEffect(() => {
     const target = viewContentRef.current;
@@ -264,7 +267,7 @@ export function LandingPage() {
     );
     observer.observe(target);
     return () => observer.disconnect();
-  }, [runtime]);
+  }, [runtime, consentVersion]);
 
   if (!data.published) {
     return (

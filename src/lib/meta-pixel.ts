@@ -31,7 +31,8 @@ export function canLoadPixel(config: Pick<RuntimeConfig, "pixel_enabled" | "pixe
 
 export function initializePixel(config: Pick<RuntimeConfig, "pixel_enabled" | "pixel_id" | "consent_mode">) {
   const pixelId = config.pixel_id?.trim();
-  if (!pixelId || !canLoadPixel(config) || initializedPixels.has(pixelId)) return false;
+  if (!pixelId || !canLoadPixel(config)) return false;
+  if (initializedPixels.has(pixelId)) return true;
 
   if (!window.fbq) {
     const fbq = ((...args: unknown[]) => {
@@ -52,7 +53,8 @@ export function initializePixel(config: Pick<RuntimeConfig, "pixel_enabled" | "p
     script.async = true;
     script.src = "https://connect.facebook.net/en_US/fbevents.js";
     const firstScript = document.getElementsByTagName("script")[0];
-    firstScript?.parentNode?.insertBefore(script, firstScript);
+    if (firstScript?.parentNode) firstScript.parentNode.insertBefore(script, firstScript);
+    else document.head.appendChild(script);
   }
 
   window.fbq?.("init", pixelId);

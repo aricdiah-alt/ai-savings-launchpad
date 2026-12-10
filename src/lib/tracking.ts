@@ -71,8 +71,8 @@ function getBrowser() {
 }
 
 export async function recordTrackingEvent(eventName: TrackedEventName, eventLocation?: CtaLocation) {
-  if (!supabase) return;
   const attribution = getAttribution();
+  if (!supabase) return;
   await supabase.rpc("record_tracking_event", {
     p_visitor_id: getVisitorId(),
     p_event_name: eventName,

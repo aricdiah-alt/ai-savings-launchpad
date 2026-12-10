@@ -30,11 +30,17 @@ export function Integrations() {
   }, [data]);
 
   const save = async () => {
-    if (enabled && !pixelIdIsValid(pixelId)) return toast.error("Enter a valid numeric Meta Pixel ID before enabling it.");
+    if (enabled && !pixelIdIsValid(pixelId)) {
+      toast.error("Enter a valid numeric Meta Pixel ID before enabling it.");
+      return;
+    }
     setSaving(true);
     const { error: saveError } = await requireSupabase().from("integrations").upsert({ integration_name: "meta_pixel", configuration_json: { pixel_id: pixelId.trim(), consent_mode: consentMode }, is_enabled: enabled, updated_at: new Date().toISOString() }, { onConflict: "integration_name" });
     setSaving(false);
-    if (saveError) return toast.error(saveError.message);
+    if (saveError) {
+      toast.error(saveError.message);
+      return;
+    }
     toast.success("Meta Pixel settings saved.");
     setTestStatus("");
     await Promise.all([queryClient.invalidateQueries({ queryKey: ["admin-integration"] }), queryClient.invalidateQueries({ queryKey: ["public-landing"] })]);

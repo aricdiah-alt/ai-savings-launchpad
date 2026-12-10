@@ -79,7 +79,7 @@ create table if not exists public.campaigns (
   start_date timestamptz,
   end_date timestamptz,
   price_display text not null default '₦6,000',
-  cta_url text not null,
+  cta_url text not null check (cta_url ~ '^https://'),
   countdown_minutes integer not null default 120 check (countdown_minutes between 1 and 10080),
   landing_published boolean not null default true,
   created_at timestamptz not null default now(),
