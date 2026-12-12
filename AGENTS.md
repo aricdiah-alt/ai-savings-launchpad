@@ -39,3 +39,6 @@ use the editor.
 - Public analytics writes go only through the validated, rate-limited `record_tracking_event` RPC; anonymous roles receive no direct table writes.
 - Meta Pixel is loaded client-side only after configuration and consent allow it; future server-side conversion work must use authenticated server boundaries without exposing tokens.
 - Use the shared Sheet for mobile admin navigation and shrinkable containers for admin cards, fields, charts, and tables; focus containment and intrinsic-width control keep every view usable on phones.
+
+- Keep template section visibility, order, copy, palettes, and media in the published/draft landing JSON; normalize missing fields for existing content so old pages remain compatible.
+- Upload template images through Supabase Storage with administrator-only object writes and HTTPS public reads; never embed uploaded file bytes in content JSON.

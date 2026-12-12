@@ -1,6 +1,8 @@
 import { ArrowUpRight } from "lucide-react";
 import { siWhatsapp } from "simple-icons";
 
+import { EditableVisual } from "@/components/landing/EditableVisual";
+
 import { cn } from "@/lib/utils";
 import type { CtaLocation } from "@/lib/tracking";
 import { recordTrackingEvent } from "@/lib/tracking";
@@ -23,6 +25,7 @@ type ConversionLinkProps = {
   variant?: "primary" | "light" | "outline";
   className?: string;
   compact?: boolean;
+  icon?: string;
 };
 
 export function ConversionLink({
@@ -33,6 +36,7 @@ export function ConversionLink({
   variant = "primary",
   className,
   compact = false,
+  icon = "whatsapp",
 }: ConversionLinkProps) {
   return (
     <a
@@ -55,7 +59,7 @@ export function ConversionLink({
         className,
       )}
     >
-      <WhatsAppIcon className={cn("size-5 shrink-0", !compact && "sm:size-6")} />
+      <EditableVisual value={icon} className={cn("size-5 shrink-0", !compact && "sm:size-6")} />
       <span className="min-w-0 wrap-anywhere">{label}</span>
       <ArrowUpRight className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </a>

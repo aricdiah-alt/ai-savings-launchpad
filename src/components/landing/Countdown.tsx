@@ -1,4 +1,5 @@
-import { Clock3 } from "lucide-react";
+import type { LandingContent } from "@/lib/default-content";
+import { EditableVisual } from "@/components/landing/EditableVisual";
 
 import { useCountdown } from "@/hooks/use-countdown";
 
@@ -17,24 +18,25 @@ function TimeBox({ value, label }: { value: number; label: string }) {
   );
 }
 
-export function Countdown({ durationMinutes }: { durationMinutes: number }) {
-  const { hours, minutes, seconds, expired } = useCountdown(durationMinutes);
+export function Countdown({ content }: { content: LandingContent }) {
+  const { hours, minutes, seconds, expired } = useCountdown(content.countdown_minutes);
 
   return (
     <section className="bg-background px-4 py-12 sm:py-16" aria-labelledby="countdown-title">
       <div className="mx-auto max-w-3xl text-center">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-highlight px-3.5 py-2 text-[0.68rem] font-extrabold tracking-[0.08em] text-highlight-foreground">
-          <Clock3 className="size-4" /> YOUR LEARNING REMINDER
+          <EditableVisual value={content.media["countdown"]} fallback="Clock3" className="size-4" /> {content.countdown_badge}
         </div>
         <h2 id="countdown-title" className="text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
-          Make time to start something useful
+          {content.countdown_heading}
         </h2>
         <p className="mx-auto mt-3 max-w-xl text-sm leading-6 text-muted-foreground">
+          {content.countdown_text && <span className="mb-2 block">{content.countdown_text}</span>}
           This personal reminder is not a guaranteed price expiry or a real campaign deadline.
         </p>
         {expired ? (
           <div className="mt-7 rounded-2xl border border-primary/20 bg-primary-soft p-6 font-bold text-accent-foreground">
-            Join the community to get started.
+            {content.countdown_expired}
           </div>
         ) : (
           <div className="mt-7 flex items-center justify-center gap-2 sm:gap-4" aria-label={`${hours} hours, ${minutes} minutes, ${seconds} seconds remaining`}>

@@ -12,3 +12,5 @@
 - [x] Add focused tracking/countdown tests and verify desktop/mobile public flows
 - [x] Document external Supabase connection, first-admin creation, and deployment
 - [ ] Verify live admin login, publishing, stored analytics, and Meta provider receipt — blocked until an authorized administrator session and Meta test access are available
+
+- [ ] Make every home section editable and switchable, replace media/icons, and correct headline overlap

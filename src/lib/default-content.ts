@@ -5,6 +5,10 @@ export type BenefitContent = {
   description: string;
 };
 
+export const SECTION_KEYS = ["header", "hero", "logos", "countdown", "benefits", "bonuses", "final", "footer"] as const;
+export type SectionKey = (typeof SECTION_KEYS)[number];
+export type LogoContent = { name: string; src: string };
+
 export type LandingContent = {
   badge: string;
   headline_start: string;
@@ -23,6 +27,39 @@ export type LandingContent = {
   show_countdown: boolean;
   show_hero: boolean;
   show_logos: boolean;
+  show_header: boolean;
+  show_benefits: boolean;
+  show_bonuses: boolean;
+  show_final: boolean;
+  show_footer: boolean;
+  section_order: SectionKey[];
+  brand_name: string;
+  header_cta: string;
+  hero_reassurance: string;
+  hero_points: string[];
+  featured_badge: string;
+  featured_brand: string;
+  featured_title: string;
+  featured_label: string;
+  featured_description: string;
+  featured_note: string;
+  show_featured: boolean;
+  logos_heading: string;
+  logos: LogoContent[];
+  countdown_badge: string;
+  countdown_heading: string;
+  countdown_text: string;
+  countdown_expired: string;
+  benefits_badge: string;
+  benefits_text: string;
+  bonuses_badge: string;
+  bonuses_text: string;
+  final_note: string;
+  footer_name: string;
+  footer_text: string;
+  media: Record<string, string>;
+  use_campaign_price: boolean;
+  theme: "original" | "ocean" | "rose";
 };
 
 export const DEFAULT_CONTENT: LandingContent = {
@@ -65,6 +102,47 @@ export const DEFAULT_CONTENT: LandingContent = {
   show_countdown: true,
   show_hero: true,
   show_logos: true,
+  show_header: true,
+  show_benefits: true,
+  show_bonuses: true,
+  show_final: true,
+  show_footer: true,
+  section_order: [...SECTION_KEYS],
+  brand_name: "AI SUBSCRIPTION MASTERCLASS",
+  header_cta: "JOIN NOW",
+  hero_reassurance: "Practical learning. Supportive community.",
+  hero_points: ["Step-by-step lessons", "Beginner friendly", "Reselling insights"],
+  featured_badge: "FEATURED TRAINING",
+  featured_brand: "OPENAI",
+  featured_title: "ChatGPT Plus",
+  featured_label: "LEARN HOW TO ACCESS IT",
+  featured_description: "Clear video guidance, practical support and insights into other affordable AI subscriptions.",
+  featured_note: "3 exclusive bonuses included",
+  show_featured: true,
+  logos_heading: "LEARN YOUR WAY ACROSS POPULAR AI PLATFORMS",
+  logos: [
+    { name: "ChatGPT", src: "/logos/chatgpt.svg" },
+    { name: "Grok", src: "/logos/grok.svg" },
+    { name: "Muse", src: "/logos/muse.ico" },
+    { name: "Lovable", src: "/logos/lovable.png" },
+    { name: "HeyGen", src: "/logos/heygen.ico" },
+    { name: "Higgsfield", src: "/logos/higgsfield.ico" },
+    { name: "ElevenLabs", src: "/logos/elevenlabs.svg" },
+  ],
+  countdown_badge: "YOUR LEARNING REMINDER",
+  countdown_heading: "Make time to start something useful",
+  countdown_text: "",
+  countdown_expired: "Join the community to get started.",
+  benefits_badge: "BUILT FOR PRACTICAL LEARNING",
+  benefits_text: "Everything is designed to help you learn, ask questions and explore your next opportunity.",
+  bonuses_badge: "INCLUDED FOR MEMBERS",
+  bonuses_text: "Go beyond subscriptions with extra practical skills for building and promoting your digital services.",
+  final_note: "Take the first step today",
+  footer_name: "AI SUBSCRIPTION MASTERCLASS",
+  footer_text: "Educational training only. AI platform names and marks belong to their respective owners. Platform pricing and availability may change.",
+  media: { featured: "/logos/chatgpt.svg", final: "icon:MessageCircle", cta: "whatsapp" },
+  use_campaign_price: true,
+  theme: "original",
 };
 
 export type RuntimeConfig = {
@@ -110,25 +188,55 @@ export const FALLBACK_LANDING_DATA: LandingPageData = {
   published: true,
 };
 
+export function safeMediaUrl(value: unknown): string {
+  if (typeof value !== "string") return "";
+  if (/^icon:[A-Za-z0-9]+$/.test(value) || value === "whatsapp") return value;
+  if (value.startsWith("/logos/") && !value.includes("..")) return value;
+  try { return new URL(value).protocol === "https:" ? value : ""; } catch { return ""; }
+}
+
 export function normalizeContent(input: unknown): LandingContent {
-  if (!input || typeof input !== "object") return DEFAULT_CONTENT;
-  const value = input as Partial<LandingContent>;
-  return {
-    ...DEFAULT_CONTENT,
-    ...value,
-    benefits:
-      Array.isArray(value.benefits) && value.benefits.length === 3
-        ? value.benefits
-        : DEFAULT_CONTENT.benefits,
-    bonuses:
-      Array.isArray(value.bonuses) && value.bonuses.length > 0
-        ? value.bonuses.filter((item): item is string => typeof item === "string")
-        : DEFAULT_CONTENT.bonuses,
-    countdown_minutes:
-      typeof value.countdown_minutes === "number"
-        ? Math.min(10080, Math.max(1, value.countdown_minutes))
-        : DEFAULT_CONTENT.countdown_minutes,
-  };
+  if (!input || typeof input !== "object" || Array.isArray(input)) return { ...DEFAULT_CONTENT };
+  const value = input as Record<string, unknown>;
+  const result: LandingContent = { ...DEFAULT_CONTENT };
+  // Only accept known fields with their expected primitive types.
+  for (const key of Object.keys(DEFAULT_CONTENT) as (keyof LandingContent)[]) {
+    const fallback = DEFAULT_CONTENT[key];
+    if (typeof fallback === "string" && typeof value[key] === "string")
+      Object.assign(result, { [key]: value[key] });
+    if (typeof fallback === "boolean" && typeof value[key] === "boolean")
+      Object.assign(result, { [key]: value[key] });
+  }
+  result.theme = value["theme"] === "ocean" || value["theme"] === "rose" ? value["theme"] : "original";
+  result.countdown_minutes = typeof value["countdown_minutes"] === "number" && Number.isFinite(value["countdown_minutes"])
+    ? Math.min(10080, Math.max(1, Math.round(value["countdown_minutes"]))) : 120;
+  result.cta_url = safeMediaUrl(value["cta_url"]) || DEFAULT_CONTENT.cta_url;
+  if (Array.isArray(value["benefits"])) result.benefits = value["benefits"].flatMap((item: unknown) => {
+    if (!item || typeof item !== "object") return [];
+    const row = item as Record<string, unknown>;
+    return typeof row["title"] === "string" && typeof row["description"] === "string"
+      ? [{ title: row["title"], description: row["description"] }] : [];
+  });
+  for (const key of ["bonuses", "hero_points"] as const) {
+    if (Array.isArray(value[key])) result[key] = value[key].filter((item: unknown): item is string => typeof item === "string");
+  }
+  if (Array.isArray(value["logos"])) result.logos = value["logos"].flatMap((item: unknown) => {
+    if (!item || typeof item !== "object") return [];
+    const row = item as Record<string, unknown>;
+    return typeof row["name"] === "string" ? [{ name: row["name"], src: safeMediaUrl(row["src"]) }] : [];
+  });
+  result.media = { ...DEFAULT_CONTENT.media };
+  if (value["media"] && typeof value["media"] === "object" && !Array.isArray(value["media"])) {
+    for (const [key, media] of Object.entries(value["media"])) result.media[key] = safeMediaUrl(media);
+  }
+  const order = Array.isArray(value["section_order"]) ? value["section_order"] : [];
+  result.section_order = [...new Set([...order.filter((key: unknown): key is SectionKey =>
+    typeof key === "string" && SECTION_KEYS.some((section) => section === key)), ...SECTION_KEYS])];
+  return result;
+}
+
+export function visibleSections(content: LandingContent): SectionKey[] {
+  return content.section_order.filter((section) => content[`show_${section}`]);
 }
 
 export function normalizeRuntime(input: unknown): RuntimeConfig {

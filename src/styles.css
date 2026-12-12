@@ -177,3 +177,21 @@
   .marquee-track { animation-duration: 60s; }
   .countdown-pop { animation: none; }
 }
+
+/* Template palettes reuse semantic roles throughout the public page. */
+.template-ocean {
+  --primary: oklch(0.55 0.12 195);
+  --primary-dark: oklch(0.38 0.09 195);
+  --primary-soft: oklch(0.95 0.03 195);
+  --accent-foreground: oklch(0.34 0.08 195);
+  --bonus: oklch(0.45 0.15 250);
+  --bonus-soft: oklch(0.95 0.03 250);
+}
+.template-rose {
+  --primary: oklch(0.55 0.19 15);
+  --primary-dark: oklch(0.38 0.14 15);
+  --primary-soft: oklch(0.96 0.025 15);
+  --accent-foreground: oklch(0.35 0.10 15);
+  --bonus: oklch(0.42 0.10 155);
+  --bonus-soft: oklch(0.95 0.03 155);
+}

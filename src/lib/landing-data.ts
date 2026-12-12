@@ -40,7 +40,7 @@ export async function getLandingPageData(): Promise<LandingPageData> {
       ...content,
       cta_url: runtime.cta_url || content.cta_url,
       countdown_minutes: runtime.countdown_minutes || content.countdown_minutes,
-      headline_highlight: runtime.price_display
+      headline_highlight: content.use_campaign_price && runtime.price_display
         ? `AS CHEAP AS ${runtime.price_display}`
         : content.headline_highlight,
     },
