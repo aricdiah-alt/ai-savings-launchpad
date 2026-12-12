@@ -1,6 +1,6 @@
 # AI Subscription Masterclass
 
-- [ ] Improve phone layouts across the home page, sign-in, and all admin views; verify narrow-phone, tablet, and desktop sizing
+- [x] Improve phone layouts across the home page, sign-in, and all admin views; verified 320–1280px layouts, using isolated sample responses for protected admin views (live administrator access remains blocked below)
 
 - [x] Restore app connection helpers outside generated files and verify typed analytics after Supabase connection
 
