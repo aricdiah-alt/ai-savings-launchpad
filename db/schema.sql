@@ -314,3 +314,18 @@ update public.landing_page_content set draft_json = content_json where section_k
 -- insert into public.profiles (id, email, display_name)
 -- select id, coalesce(email,''), coalesce(raw_user_meta_data->>'display_name','') from auth.users
 -- on conflict (id) do nothing;
+
+-- Template media storage policies (create the landing-media bucket through Storage API).
+drop policy if exists "Admins read landing media" on storage.objects;
+create policy "Admins read landing media" on storage.objects for select to authenticated
+using (bucket_id = 'landing-media' and (select public.has_role((select auth.uid()), 'admin')));
+drop policy if exists "Admins upload landing media" on storage.objects;
+create policy "Admins upload landing media" on storage.objects for insert to authenticated
+with check (bucket_id = 'landing-media' and (select public.has_role((select auth.uid()), 'admin')));
+drop policy if exists "Admins update landing media" on storage.objects;
+create policy "Admins update landing media" on storage.objects for update to authenticated
+using (bucket_id = 'landing-media' and (select public.has_role((select auth.uid()), 'admin')))
+with check (bucket_id = 'landing-media' and (select public.has_role((select auth.uid()), 'admin')));
+drop policy if exists "Admins delete landing media" on storage.objects;
+create policy "Admins delete landing media" on storage.objects for delete to authenticated
+using (bucket_id = 'landing-media' and (select public.has_role((select auth.uid()), 'admin')));

@@ -1,4 +1,3 @@
-import { ArrowUpRight } from "lucide-react";
 import { siWhatsapp } from "simple-icons";
 
 import { EditableVisual } from "@/components/landing/EditableVisual";
@@ -26,6 +25,7 @@ type ConversionLinkProps = {
   className?: string;
   compact?: boolean;
   icon?: string;
+  arrowIcon?: string;
 };
 
 export function ConversionLink({
@@ -37,6 +37,7 @@ export function ConversionLink({
   className,
   compact = false,
   icon = "whatsapp",
+  arrowIcon = "icon:ArrowUpRight",
 }: ConversionLinkProps) {
   return (
     <a
@@ -61,7 +62,11 @@ export function ConversionLink({
     >
       <EditableVisual value={icon} className={cn("size-5 shrink-0", !compact && "sm:size-6")} />
       <span className="min-w-0 wrap-anywhere">{label}</span>
-      <ArrowUpRight className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+      <EditableVisual
+        value={arrowIcon}
+        fallback="ArrowUpRight"
+        className="size-4 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+      />
     </a>
   );
 }

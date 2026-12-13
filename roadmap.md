@@ -13,4 +13,5 @@
 - [x] Document external Supabase connection, first-admin creation, and deployment
 - [ ] Verify live admin login, publishing, stored analytics, and Meta provider receipt — blocked until an authorized administrator session and Meta test access are available
 
-- [ ] Make every home section editable and switchable, replace media/icons, and correct headline overlap
+- [x] Make every home section editable and switchable, replace media/icons, and correct headline overlap; 320–1440px public layouts and isolated draft/publish tests verified
+- [ ] Enable live image uploads — blocked by workspace public-bucket policy; owner must allow public buckets before landing-media can be provisioned

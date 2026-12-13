@@ -71,3 +71,7 @@ The SQL runtime function exposes only the Pixel ID and non-secret runtime config
 - For another React/TanStack Start host, deploy the application with the same two `VITE_` public values and run `db/schema.sql` in your Supabase project.
 - Publish again after changing environment values so production receives them.
 - Before buying ads, verify actual Pixel receipt in Meta Events Manager and test the complete mobile flow from the deployed URL. A browser event request alone does not prove that Meta counted or attributed a conversion.
+
+## Template images
+
+The editor supports image links, icon choices, and uploads to **landing-media**. Uploads currently require a workspace owner/admin to allow public buckets in **Settings → Privacy & Security**. Public bucket creation was refused by the workspace policy; HTTPS image links and built-in icons work without it. Once allowed, create the public landing-media bucket with a 5 MB limit and JPG, PNG, WebP, GIF, and ICO types. Administrator-only storage policies have been applied to the connected project. No extra content table columns are needed; all new fields use existing draft/published JSON.

@@ -5,9 +5,18 @@ export type BenefitContent = {
   description: string;
 };
 
-export const SECTION_KEYS = ["header", "hero", "logos", "countdown", "benefits", "bonuses", "final", "footer"] as const;
+export const SECTION_KEYS = [
+  "header",
+  "hero",
+  "logos",
+  "countdown",
+  "benefits",
+  "bonuses",
+  "final",
+  "footer",
+] as const;
 export type SectionKey = (typeof SECTION_KEYS)[number];
-export type LogoContent = { name: string; src: string };
+export type LogoContent = { id: string; name: string; src: string };
 
 export type LandingContent = {
   badge: string;
@@ -116,30 +125,34 @@ export const DEFAULT_CONTENT: LandingContent = {
   featured_brand: "OPENAI",
   featured_title: "ChatGPT Plus",
   featured_label: "LEARN HOW TO ACCESS IT",
-  featured_description: "Clear video guidance, practical support and insights into other affordable AI subscriptions.",
+  featured_description:
+    "Clear video guidance, practical support and insights into other affordable AI subscriptions.",
   featured_note: "3 exclusive bonuses included",
   show_featured: true,
   logos_heading: "LEARN YOUR WAY ACROSS POPULAR AI PLATFORMS",
   logos: [
-    { name: "ChatGPT", src: "/logos/chatgpt.svg" },
-    { name: "Grok", src: "/logos/grok.svg" },
-    { name: "Muse", src: "/logos/muse.ico" },
-    { name: "Lovable", src: "/logos/lovable.png" },
-    { name: "HeyGen", src: "/logos/heygen.ico" },
-    { name: "Higgsfield", src: "/logos/higgsfield.ico" },
-    { name: "ElevenLabs", src: "/logos/elevenlabs.svg" },
+    { id: "ChatGPT", name: "ChatGPT", src: "/logos/chatgpt.svg" },
+    { id: "Grok", name: "Grok", src: "/logos/grok.svg" },
+    { id: "Muse", name: "Muse", src: "/logos/muse.ico" },
+    { id: "Lovable", name: "Lovable", src: "/logos/lovable.png" },
+    { id: "HeyGen", name: "HeyGen", src: "/logos/heygen.ico" },
+    { id: "Higgsfield", name: "Higgsfield", src: "/logos/higgsfield.ico" },
+    { id: "ElevenLabs", name: "ElevenLabs", src: "/logos/elevenlabs.svg" },
   ],
   countdown_badge: "YOUR LEARNING REMINDER",
   countdown_heading: "Make time to start something useful",
   countdown_text: "",
   countdown_expired: "Join the community to get started.",
   benefits_badge: "BUILT FOR PRACTICAL LEARNING",
-  benefits_text: "Everything is designed to help you learn, ask questions and explore your next opportunity.",
+  benefits_text:
+    "Everything is designed to help you learn, ask questions and explore your next opportunity.",
   bonuses_badge: "INCLUDED FOR MEMBERS",
-  bonuses_text: "Go beyond subscriptions with extra practical skills for building and promoting your digital services.",
+  bonuses_text:
+    "Go beyond subscriptions with extra practical skills for building and promoting your digital services.",
   final_note: "Take the first step today",
   footer_name: "AI SUBSCRIPTION MASTERCLASS",
-  footer_text: "Educational training only. AI platform names and marks belong to their respective owners. Platform pricing and availability may change.",
+  footer_text:
+    "Educational training only. AI platform names and marks belong to their respective owners. Platform pricing and availability may change.",
   media: { featured: "/logos/chatgpt.svg", final: "icon:MessageCircle", cta: "whatsapp" },
   use_campaign_price: true,
   theme: "original",
@@ -192,7 +205,11 @@ export function safeMediaUrl(value: unknown): string {
   if (typeof value !== "string") return "";
   if (/^icon:[A-Za-z0-9]+$/.test(value) || value === "whatsapp") return value;
   if (value.startsWith("/logos/") && !value.includes("..")) return value;
-  try { return new URL(value).protocol === "https:" ? value : ""; } catch { return ""; }
+  try {
+    return new URL(value).protocol === "https:" ? value : "";
+  } catch {
+    return "";
+  }
 }
 
 export function normalizeContent(input: unknown): LandingContent {
@@ -207,31 +224,49 @@ export function normalizeContent(input: unknown): LandingContent {
     if (typeof fallback === "boolean" && typeof value[key] === "boolean")
       Object.assign(result, { [key]: value[key] });
   }
-  result.theme = value["theme"] === "ocean" || value["theme"] === "rose" ? value["theme"] : "original";
-  result.countdown_minutes = typeof value["countdown_minutes"] === "number" && Number.isFinite(value["countdown_minutes"])
-    ? Math.min(10080, Math.max(1, Math.round(value["countdown_minutes"]))) : 120;
-  result.cta_url = safeMediaUrl(value["cta_url"]) || DEFAULT_CONTENT.cta_url;
-  if (Array.isArray(value["benefits"])) result.benefits = value["benefits"].flatMap((item: unknown) => {
-    if (!item || typeof item !== "object") return [];
-    const row = item as Record<string, unknown>;
-    return typeof row["title"] === "string" && typeof row["description"] === "string"
-      ? [{ title: row["title"], description: row["description"] }] : [];
-  });
+  result.theme =
+    value["theme"] === "ocean" || value["theme"] === "rose" ? value["theme"] : "original";
+  result.countdown_minutes =
+    typeof value["countdown_minutes"] === "number" && Number.isFinite(value["countdown_minutes"])
+      ? Math.min(10080, Math.max(1, Math.round(value["countdown_minutes"])))
+      : 120;
+  const ctaUrl = safeMediaUrl(value["cta_url"]);
+  result.cta_url = ctaUrl.startsWith("https://") ? ctaUrl : DEFAULT_CONTENT.cta_url;
+  if (Array.isArray(value["benefits"]))
+    result.benefits = value["benefits"].flatMap((item: unknown) => {
+      if (!item || typeof item !== "object") return [];
+      const row = item as Record<string, unknown>;
+      return typeof row["title"] === "string" && typeof row["description"] === "string"
+        ? [{ title: row["title"], description: row["description"] }]
+        : [];
+    });
   for (const key of ["bonuses", "hero_points"] as const) {
-    if (Array.isArray(value[key])) result[key] = value[key].filter((item: unknown): item is string => typeof item === "string");
+    if (Array.isArray(value[key]))
+      result[key] = value[key].filter((item: unknown): item is string => typeof item === "string");
   }
-  if (Array.isArray(value["logos"])) result.logos = value["logos"].flatMap((item: unknown) => {
-    if (!item || typeof item !== "object") return [];
-    const row = item as Record<string, unknown>;
-    return typeof row["name"] === "string" ? [{ name: row["name"], src: safeMediaUrl(row["src"]) }] : [];
-  });
+  if (Array.isArray(value["logos"]))
+    result.logos = value["logos"].flatMap((item: unknown, index: number) => {
+      if (!item || typeof item !== "object") return [];
+      const row = item as Record<string, unknown>;
+      return typeof row["name"] === "string"
+        ? [{ id: `logo-${index}`, name: row["name"], src: safeMediaUrl(row["src"]) }]
+        : [];
+    });
   result.media = { ...DEFAULT_CONTENT.media };
   if (value["media"] && typeof value["media"] === "object" && !Array.isArray(value["media"])) {
-    for (const [key, media] of Object.entries(value["media"])) result.media[key] = safeMediaUrl(media);
+    for (const [key, media] of Object.entries(value["media"]))
+      result.media[key] = safeMediaUrl(media);
   }
   const order = Array.isArray(value["section_order"]) ? value["section_order"] : [];
-  result.section_order = [...new Set([...order.filter((key: unknown): key is SectionKey =>
-    typeof key === "string" && SECTION_KEYS.some((section) => section === key)), ...SECTION_KEYS])];
+  result.section_order = [
+    ...new Set([
+      ...order.filter(
+        (key: unknown): key is SectionKey =>
+          typeof key === "string" && SECTION_KEYS.some((section) => section === key),
+      ),
+      ...SECTION_KEYS,
+    ]),
+  ];
   return result;
 }
 
